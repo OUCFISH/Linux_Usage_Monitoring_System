@@ -1,0 +1,14 @@
+[Unit]
+Description=Usage Monitoring System Collector
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/usage-monitoring/backend
+ExecStart=/opt/usage-monitoring/.venv/bin/python -m collector.main
+Restart=always
+RestartSec=5
+EnvironmentFile=/opt/usage-monitoring/backend/.env
+
+[Install]
+WantedBy=multi-user.target

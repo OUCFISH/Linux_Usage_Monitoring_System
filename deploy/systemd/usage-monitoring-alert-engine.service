@@ -1,0 +1,14 @@
+[Unit]
+Description=Usage Monitoring System Alert Engine
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/usage-monitoring/backend
+ExecStart=/opt/usage-monitoring/.venv/bin/python -m alert_engine.main
+Restart=always
+RestartSec=5
+EnvironmentFile=/opt/usage-monitoring/backend/.env
+
+[Install]
+WantedBy=multi-user.target

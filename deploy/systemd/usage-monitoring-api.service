@@ -1,0 +1,14 @@
+[Unit]
+Description=Usage Monitoring System API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/usage-monitoring
+ExecStart=/data/software/miniconda3/envs/usage-monitoring/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --app-dir backend
+Restart=always
+RestartSec=5
+EnvironmentFile=/opt/usage-monitoring/backend/.env
+
+[Install]
+WantedBy=multi-user.target
